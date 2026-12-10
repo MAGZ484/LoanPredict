@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoanPredict | Knowing your borrowing power before you apply</title>
+  <meta name="description" content="LoanPredict estimates your chances of loan approval before you apply.">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#form-title">Skip to the form</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <img class="logo" src="logo.png" width="96" height="96" alt="LoanPredict logo: one hand placing a coin into another">
+      <div>
+        <h1>LoanPredict</h1>
+        <p class="tagline">Knowing your borrowing power before you apply</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="banner" class="banner info" role="status" aria-live="polite">
+      Enter your details and choose <strong>Check my chances</strong>. Not sure about something? Leave it blank and we will estimate it for you.
+    </div>
+
+    <div class="layout">
+      <!-- Step 1: intake form (FR1) -->
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title"><span class="step" aria-hidden="true">1</span>Tell us about you</h2>
+        <form id="form" autocomplete="off">
+          <div class="field full">
+            <label for="loanId">Application ID <span class="opt">(optional)</span></label>
+            <input id="loanId" name="loanId" type="text" maxlength="40" placeholder="e.g. LP001015">
+          </div>
+
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+              <option value="">Leave blank</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="married">Married</label>
+            <select id="married" name="married">
+              <option value="">Leave blank</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dependents">Dependents</label>
+            <select id="dependents" name="dependents">
+              <option value="">Leave blank</option>
+              <option>0</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="education">Education</label>
+            <select id="education" name="education">
+              <option value="">Leave blank</option>
+              <option>Graduate</option>
+              <option>Not Graduate</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selfEmployed">Self employed</label>
+            <select id="selfEmployed" name="selfEmployed">
+              <option value="">Leave blank</option>
+              <option>No</option>
+              <option>Yes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="propertyArea">Property area</label>
+            <select id="propertyArea" name="propertyArea">
+              <option value="">Leave blank</option>
+              <option>Urban</option>
+              <option>Semiurban</option>
+              <option>Rural</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="applicantIncome">Your income ($)</label>
+            <input id="applicantIncome" name="applicantIncome" type="number" inputmode="decimal" min="0" step="any" placeholder="Leave blank if it varies">
+          </div>
+          <div class="field">
+            <label for="coApplicantIncome">Co-applicant income ($)</label>
+            <input id="coApplicantIncome" name="coApplicantIncome" type="number" inputmode="decimal" min="0" step="any" placeholder="0 if none">
+          </div>
+          <div class="field">
+            <label for="loanAmount">Loan amount ($k) <span class="req">required</span></label>
+            <input id="loanAmount" name="loanAmount" type="number" inputmode="decimal" min="0.01" step="any" required placeholder="e.g. 110">
+          </div>
+          <div class="field">
+            <label for="loanAmountTerm">Loan term (months)</label>
+            <input id="loanAmountTerm" name="loanAmountTerm" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 360">
+          </div>
+          <div class="field full">
+            <label for="creditHistory">Credit history</label>
+            <select id="creditHistory" name="creditHistory">
+              <option value="">Leave blank</option>
+              <option value="1">1: Meets guidelines</option>
+              <option value="0">0: Does not meet guidelines</option>
+            </select>
+          </div>
+
+          <div class="actions full">
+            <button type="submit" id="submitBtn" class="btn primary">Check my chances</button>
+            <button type="button" id="exampleBtn" class="btn ghost">Try Samantha's example</button>
+            <button type="reset" id="resetBtn" class="btn link">Clear form</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="results">
+        <!-- Step 2: prediction summary -->
+        <section class="card" aria-labelledby="verdict-title">
+          <h2 id="verdict-title"><span class="step" aria-hidden="true">2</span>Your chances</h2>
+          <div class="verdicts">
+            <article class="verdict empty" id="originalCard" aria-live="polite">
+              <h3>First result</h3>
+              <p class="placeholder">Submit your details to see your estimate.</p>
+            </article>
+            <article class="verdict empty" id="currentCard" aria-live="polite">
+              <h3>Current result</h3>
+              <p class="placeholder">This updates when you change the sliders below.</p>
+            </article>
+          </div>
+          <p id="estimatedNote" class="notice" hidden></p>
+        </section>
+
+        <!-- Step 3: what-if and peer comparison (FR2) -->
+        <section class="card" aria-labelledby="whatif-title">
+          <h2 id="whatif-title"><span class="step" aria-hidden="true">3</span>Change one thing</h2>
+          <p class="lead">Move a slider to see how your estimate changes. Your first result stays on screen so you can compare.</p>
+          <div class="sliders">
+            <div class="slider-row">
+              <label for="incomeSlider">Your income: <output id="incomeOut" for="incomeSlider">-</output></label>
+              <input id="incomeSlider" type="range" min="0" max="20000" step="50" value="0" disabled>
+            </div>
+            <div class="slider-row">
+              <label for="loanSlider">Loan amount: <output id="loanOut" for="loanSlider">-</output></label>
+              <input id="loanSlider" type="range" min="10" max="500" step="5" value="10" disabled>
+            </div>
+          </div>
+
+          <h3 class="chart-title">You and the closest approved applicant</h3>
+          <div class="legend" aria-hidden="true">
+            <span><i class="swatch you"></i>You (current)</span>
+            <span><i class="swatch peer"></i>Closest approved applicant</span>
+          </div>
+          <div id="chart" class="chart" role="img" aria-label="Bar chart comparing your income, loan amount and term with the closest approved applicant">
+            <p class="placeholder">Submit your details to compare yourself with a similar approved applicant.</p>
+          </div>
+          <p id="peerMessage" class="peer-message"></p>
+        </section>
+
+        <!-- Step 4: higher loan suggestion (FR3) -->
+        <section class="card" aria-labelledby="suggest-title">
+          <h2 id="suggest-title"><span class="step" aria-hidden="true">4</span>Learn from similar applicants</h2>
+          <div class="suggest-row">
+            <button type="button" id="suggestBtn" class="btn secondary" disabled>Explore higher options</button>
+            <div id="suggestion" class="suggestion" aria-live="polite">Available after your details are submitted. Suggestions apply only to profiles predicted approved.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>LoanPredict is an educational estimate.</strong> It is not a lender's decision, it does not issue loans, and it does not guarantee approval. Suggestions come from historical applications and are not a formal loan offer.</p>
+      <p class="small">Team 9: Mehraz Ali, Anthony Ji, Margaret Okonya</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
