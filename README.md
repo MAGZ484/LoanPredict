@@ -17,6 +17,8 @@ loanPredict/
 │   ├── RandomForest.java
 │   ├── TreeNode.java
 │   ├── AlternativeService.java
+|   ├─- WebServer.java
+|   ├─- MainWeb.java
 │   └── LoanDatabase.java
 ├── data/
 │   └── loan_data.csv
@@ -26,3 +28,5 @@ loanPredict/
 compiling -- javac *.java
 system tests -- java SystemTest
 launch -- java Main
+WebServer -- cd code
+java MainWeb ../data/loan_data.csv ../Frontend
