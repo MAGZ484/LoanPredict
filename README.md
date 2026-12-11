@@ -6,6 +6,13 @@ LoanPredict is a Java desktop application built on a 4-tier layered architecture
 loanPredict/
 ├── README.md
 ├── .gitignore
+├── Frontend/
+│   ├── index.html
+│   ├── app.js
+│   ├── logo.png
+│   ├── mock3.py
+│   ├── styles3.css
+│   ├── test3.py
 ├── code/
 │   ├── Main.java
 │   ├── LoanPredictUI.java
@@ -17,8 +24,6 @@ loanPredict/
 │   ├── RandomForest.java
 │   ├── TreeNode.java
 │   ├── AlternativeService.java
-|   ├─- WebServer.java
-|   ├─- MainWeb.java
 │   └── LoanDatabase.java
 ├── data/
 │   └── loan_data.csv
